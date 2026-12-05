@@ -1,0 +1,408 @@
+﻿<!DOCTYPE HTML>
+<!-- saved from url=(0050)file://C:\Users\lrz\Downloads\kiriti-shop.html.txt -->
+<!DOCTYPE html PUBLIC "" ""><HTML><HEAD><META content="IE=11.0000" 
+http-equiv="X-UA-Compatible">
+
+<META http-equiv="Content-Type" content="text/html; charset=utf-8">
+<META name="GENERATOR" content="MSHTML 11.00.10570.1001"></HEAD>
+<BODY>
+<PRE>&lt;!DOCTYPE html&gt;
+&lt;html lang="hi"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Kiriti Parchun Dukan&lt;/title&gt;
+
+&lt;style&gt;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+header {
+  background: #172e50;
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  margin-top: 8px;
+}
+
+.search {
+  width: 90%;
+  max-width: 500px;
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.cart-button {
+  margin-top: 12px;
+  padding: 11px 20px;
+  background: #ffbd35;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.banner {
+  background: linear-gradient(120deg, #ffdf9c, #ffb6a7);
+  margin: 15px;
+  padding: 28px 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.banner h2 {
+  color: #172e50;
+  margin-bottom: 8px;
+}
+
+h2.section-title {
+  padding: 15px;
+  text-align: center;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.categories button {
+  border: none;
+  background: white;
+  padding: 12px 17px;
+  border-radius: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background: #172e50;
+  color: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  padding: 12px;
+}
+
+.product {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+.product .photo {
+  font-size: 55px;
+  background: #f1f3f8;
+  padding: 20px 5px;
+  border-radius: 9px;
+}
+
+.product h3 {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.price {
+  color: #138342;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.product button {
+  background: #172e50;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.cart {
+  background: white;
+  margin: 15px;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.cart h2 {
+  margin-bottom: 12px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.remove {
+  color: #c62828;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 19px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.order {
+  background: #159447;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+footer {
+  background: #172e50;
+  color: white;
+  text-align: center;
+  padding: 22px 12px;
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+@media (min-width: 700px) {
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 20px;
+  }
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;header&gt;
+  &lt;h1&gt;🛍️ KIRITI PARCHUN DUKAN&lt;/h1&gt;
+  &lt;p&gt;आपकी जरूरत का हर सामान एक ही जगह!&lt;/p&gt;
+
+  &lt;input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="अपना सामान खोजें..."
+    oninput="showProducts()"
+  &gt;
+
+  &lt;br&gt;
+  &lt;button class="cart-button"
+    onclick="document.getElementById('cart').scrollIntoView()"&gt;
+    🛒 मेरा कार्ट (&lt;span id="count"&gt;0&lt;/span&gt;)
+  &lt;/button&gt;
+&lt;/header&gt;
+
+&lt;div class="banner"&gt;
+  &lt;h2&gt;हमारी दुकान में आपका स्वागत है!&lt;/h2&gt;
+  &lt;p&gt;परफ्यूम, चूड़ी, क्रीम, लिपस्टिक, बैग और बहुत कुछ।&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;h2 class="section-title"&gt;हमारे सामान&lt;/h2&gt;
+
+&lt;div class="categories"&gt;
+  &lt;button class="active" onclick="filterCategory('सभी',this)"&gt;सभी सामान&lt;/button&gt;
+  &lt;button onclick="filterCategory('कॉस्मेटिक्स',this)"&gt;कॉस्मेटिक्स&lt;/button&gt;
+  &lt;button onclick="filterCategory('चूड़ी',this)"&gt;चूड़ी&lt;/button&gt;
+  &lt;button onclick="filterCategory('बैग',this)"&gt;बैग&lt;/button&gt;
+  &lt;button onclick="filterCategory('अन्य',this)"&gt;अन्य सामान&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="products" id="products"&gt;&lt;/div&gt;
+
+&lt;div class="cart" id="cart"&gt;
+  &lt;h2&gt;🛒 आपका शॉपिंग कार्ट&lt;/h2&gt;
+  &lt;div id="cartItems"&gt;अभी कार्ट खाली है।&lt;/div&gt;
+  &lt;div class="total"&gt;कुल कीमत: ₹&lt;span id="total"&gt;0&lt;/span&gt;&lt;/div&gt;
+  &lt;button class="order" onclick="orderWhatsApp()"&gt;
+    WhatsApp पर ऑर्डर करें
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;footer&gt;
+  &lt;h3&gt;KIRITI PARCHUN DUKAN&lt;/h3&gt;
+  &lt;p&gt;पता: Rajpur Gramin Bank के नीचे, Rajpur Main Road&lt;/p&gt;
+  &lt;p&gt;WhatsApp: 7888727389&lt;/p&gt;
+  &lt;p&gt;आपका स्वागत है। धन्यवाद!&lt;/p&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+
+// दुकान के सामान
+// कीमतें उदाहरण के लिए हैं, इन्हें अपनी असली कीमत से बदलें।
+
+const products = [
+  {name:"परफ्यूम",price:100,category:"कॉस्मेटिक्स",photo:"🌸"},
+  {name:"फेस क्रीम",price:80,category:"कॉस्मेटिक्स",photo:"🧴"},
+  {name:"लिपस्टिक",price:60,category:"कॉस्मेटिक्स",photo:"💄"},
+  {name:"काजल",price:40,category:"कॉस्मेटिक्स",photo:"🖤"},
+  {name:"चूड़ी",price:50,category:"चूड़ी",photo:"💍"},
+  {name:"टिकुली",price:20,category:"कॉस्मेटिक्स",photo:"🔴"},
+  {name:"लेडीज बैग",price:250,category:"बैग",photo:"👜"},
+  {name:"कंघी",price:20,category:"अन्य",photo:"🪮"},
+  {name:"बिंदी",price:10,category:"कॉस्मेटिक्स",photo:"🔴"},
+  {name:"पाउडर",price:70,category:"कॉस्मेटिक्स",photo:"🧴"},
+  {name:"हेयर ऑयल",price:90,category:"अन्य",photo:"🧴"},
+  {name:"पर्स",price:150,category:"बैग",photo:"👛"}
+];
+
+let cart = [];
+let selectedCategory = "सभी";
+
+function showProducts() {
+  const search = document.getElementById("search")
+    .value.toLowerCase();
+
+  const area = document.getElementById("products");
+  area.innerHTML = "";
+
+  const filtered = products.filter(p =&gt; {
+    const matchesSearch = p.name.toLowerCase().includes(search);
+    const matchesCategory =
+      selectedCategory === "सभी" ||
+      p.category === selectedCategory;
+
+    return matchesSearch &amp;&amp; matchesCategory;
+  });
+
+  filtered.forEach((p) =&gt; {
+    const index = products.indexOf(p);
+
+    area.innerHTML += `
+      &lt;div class="product"&gt;
+        &lt;div class="photo"&gt;${p.photo}&lt;/div&gt;
+        &lt;h3&gt;${p.name}&lt;/h3&gt;
+        &lt;div class="price"&gt;₹${p.price}&lt;/div&gt;
+        &lt;button onclick="addToCart(${index})"&gt;
+          + कार्ट में डालें
+        &lt;/button&gt;
+      &lt;/div&gt;
+    `;
+  });
+
+  if (filtered.length === 0) {
+    area.innerHTML = "&lt;p&gt;यह सामान नहीं मिला।&lt;/p&gt;";
+  }
+}
+
+function filterCategory(category, button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".categories button")
+    .forEach(b =&gt; b.classList.remove("active"));
+
+  button.classList.add("active");
+  showProducts();
+}
+
+function addToCart(index) {
+  const product = products[index];
+  const existing = cart.find(item =&gt; item.name === product.name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({...product, quantity:1});
+  }
+
+  updateCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function updateCart() {
+  const area = document.getElementById("cartItems");
+  let total = 0;
+  let count = 0;
+
+  area.innerHTML = "";
+
+  if (cart.length === 0) {
+    area.innerHTML = "अभी कार्ट खाली है।";
+  }
+
+  cart.forEach((item, index) =&gt; {
+    total += item.price * item.quantity;
+    count += item.quantity;
+
+    area.innerHTML += `
+      &lt;div class="cart-item"&gt;
+        &lt;span&gt;${item.name} × ${item.quantity}&lt;/span&gt;
+        &lt;span&gt;₹${item.price * item.quantity}
+          &lt;button class="remove"
+            onclick="removeItem(${index})"&gt;हटाएँ&lt;/button&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+    `;
+  });
+
+  document.getElementById("total").innerText = total;
+  document.getElementById("count").innerText = count;
+}
+
+function orderWhatsApp() {
+  if (cart.length === 0) {
+    alert("पहले कार्ट में सामान डालें!");
+    return;
+  }
+
+  let message = "नमस्ते Kiriti Parchun Dukan! मुझे ये सामान चाहिए:%0A%0A";
+  let total = 0;
+
+  cart.forEach(item =&gt; {
+    message += item.name + " x " + item.quantity +
+      " = ₹" + (item.price * item.quantity) + "%0A";
+
+    total += item.price * item.quantity;
+  });
+
+  message += "%0Aकुल कीमत: ₹" + total;
+  message += "%0Aकृपया ऑर्डर की पुष्टि करें।";
+
+  window.open(
+    "https://wa.me/917888727389?text=" + message,
+    "_blank"
+  );
+}
+
+showProducts();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</PRE></BODY></HTML>
